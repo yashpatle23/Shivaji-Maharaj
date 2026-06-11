@@ -1,0 +1,126 @@
+/* =====================================================================
+   Typography System — Skylant
+   ---------------------------------------------------------------------
+   Font pairing inspired by modern production sites (Amplicomm, Linear,
+   Vercel, Stripe). Headings use "Sora" (geometric, confident display
+   sans) and body uses "Inter" (the de-facto product UI font).
+
+   This file ONLY controls font-family + font-size + line-height + weight.
+   Colors, spacing and layout stay in styles.css / components.
+
+   Imported once from src/styles.css.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --font-display: 'Sora', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Fluid type scale — bigger overall, matches real production sites.
+     clamp(min, preferred, max) so it scales smoothly mobile → desktop. */
+  --fs-xs:    clamp(0.875rem, 0.82rem + 0.25vw, 0.95rem);   /* ~14–15px  */
+  --fs-sm:    clamp(0.95rem, 0.90rem + 0.30vw, 1.05rem);    /* ~15–17px  */
+  --fs-base:  clamp(1.05rem, 0.98rem + 0.35vw, 1.18rem);    /* ~17–19px  */
+  --fs-lg:    clamp(1.18rem, 1.08rem + 0.50vw, 1.35rem);    /* ~19–22px  */
+  --fs-xl:    clamp(1.35rem, 1.20rem + 0.75vw, 1.6rem);     /* ~22–26px  */
+  --fs-2xl:   clamp(1.65rem, 1.40rem + 1.20vw, 2.1rem);     /* ~26–34px  */
+  --fs-3xl:   clamp(2.0rem,  1.65rem + 1.75vw, 2.75rem);    /* ~32–44px  */
+  --fs-4xl:   clamp(2.5rem,  2.00rem + 2.50vw, 3.6rem);     /* ~40–58px  */
+  --fs-5xl:   clamp(3.0rem,  2.40rem + 3.20vw, 4.6rem);     /* ~48–74px  */
+  --fs-hero:  clamp(3.4rem,  2.60rem + 4.50vw, 5.6rem);     /* ~54–90px  */
+}
+
+/* ---------- Base ---------- */
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+}
+
+h1 { font-size: var(--fs-5xl); font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-size: var(--fs-4xl); font-weight: 700; letter-spacing: -0.025em; }
+h3 { font-size: var(--fs-2xl); font-weight: 700; }
+h4 { font-size: var(--fs-xl);  font-weight: 600; }
+h5 { font-size: var(--fs-lg);  font-weight: 600; }
+h6 { font-size: var(--fs-base); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- Paragraphs / lists ---------- */
+p, li {
+  font-size: var(--fs-base);
+  line-height: 1.7;
+}
+
+.lead, .text-lead {
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Cards ---------- */
+/* Bump card content + headings to feel closer to real-world sites. */
+.card,
+[class*="rounded-2xl"],
+[class*="rounded-3xl"] {
+  /* nothing forced — component classes still win; helpers below are opt-in */
+}
+
+.card-title,
+.card h3,
+.card h4 {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.card-text,
+.card p,
+.card li {
+  font-size: var(--fs-base);
+  line-height: 1.65;
+}
+
+/* ---------- Eyebrow / small labels ---------- */
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* ---------- Buttons / nav ---------- */
+button, .btn, a.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* Slightly larger small text everywhere so nothing feels cramped */
+.text-xs   { font-size: var(--fs-xs)  !important; }
+.text-sm   { font-size: var(--fs-sm)  !important; }
+.text-base { font-size: var(--fs-base)!important; }
+.text-lg   { font-size: var(--fs-lg)  !important; }
+.text-xl   { font-size: var(--fs-xl)  !important; }
+.text-2xl  { font-size: var(--fs-2xl) !important; }
+.text-3xl  { font-size: var(--fs-3xl) !important; }
+.text-4xl  { font-size: var(--fs-4xl) !important; }
+.text-5xl  { font-size: var(--fs-5xl) !important; }
+.text-6xl  { font-size: var(--fs-hero)!important; }
+.text-7xl  { font-size: var(--fs-hero)!important; }
